@@ -263,7 +263,7 @@ export default function App() {
                 <div className="profile-name-line">
                   <h1 id="profile-name"><span>{data.name}</span><span className="terminal-caret" aria-hidden="true" /></h1>
                 </div>
-                <p className="profile-role">{data.role} <span>·</span> Aspiring Web Developer</p>
+                <p className="profile-role">{data.role} <span>·</span> Aspiring Web Developer &amp; IT Support</p>
                 <p className="profile-location"><MapPin size={13} aria-hidden="true" /> {data.location}</p>
               </div>
               <div className="profile-actions">
@@ -301,8 +301,9 @@ export default function App() {
             <p className="about-lead">{data.introduction}</p>
             <p className="panel-copy">
               My academic projects have given me experience with interface design, frontend
-              development, system workflows, and technical documentation. I’m looking forward
-              to learning from a professional team and contributing wherever I can.
+              development, system workflows, and technical documentation. I’m also interested
+              in IT support and troubleshooting, and I’m looking forward to learning from a
+              professional team and contributing wherever I can.
             </p>
             <div className="goal-note"><span className="goal-dot" /> Growing through practice, collaboration, and continuous learning.</div>
           </Panel>
@@ -400,7 +401,7 @@ export default function App() {
           <div className="contact-copy">
             <span className="contact-eyebrow">LET’S CONNECT</span>
             <h2>Have an opportunity in mind?</h2>
-            <p>I’m open to OJT opportunities and conversations about technology, development, and design.</p>
+            <p>I’m open to OJT opportunities and conversations about IT support, web development, and design.</p>
             <a className="contact-email" href={`mailto:${data.email}`}>{data.email} <ArrowUpRight size={17} /></a>
             <div className="social-links">
               <a href={data.github} target="_blank" rel="noreferrer"><Code2 size={15} aria-hidden="true" /> GitHub</a>

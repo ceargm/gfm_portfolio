@@ -399,6 +399,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .project-mark-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .25s ease;
+
+
+
   width: 44px;
   height: 44px;
   flex: 0 0 44px;
@@ -406,6 +414,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-radius: 8px;
   object-fit: cover;
 }
+
+.project-image-button:hover .project-mark-image {
+  transform: scale(1.04);
+}
+
 .project-more, .certification-view { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 0; background: transparent; color: var(--accent); font: 650 11px 'DM Sans', sans-serif; cursor: pointer; }
 .project-more { margin-top: 10px; }
 .project-more:hover, .certification-view:hover { color: var(--accent-strong); }
@@ -491,11 +504,32 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .project-gallery-thumbnails { display: flex; gap: 7px; overflow-x: auto; margin-top: 9px; padding: 1px 1px 4px; }
 .project-gallery-thumbnail { width: 64px; height: 44px; flex: 0 0 64px; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; padding: 0; background: var(--surface-soft); cursor: pointer; }
 .project-gallery-thumbnail[aria-pressed='true'] { border: 2px solid var(--accent); }
-.project-gallery-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-gallery-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; } 
 .project-image-placeholder, .certificate-image-placeholder { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 9px; padding: 18px; color: var(--muted); text-align: center; }
 .project-image-placeholder > svg, .certificate-image-placeholder > svg { color: var(--accent); }
 .project-image-placeholder strong, .certificate-image-placeholder strong { color: var(--ink-soft); font-size: 14px; }
 .project-image-placeholder code, .certificate-image-placeholder code { color: var(--subtle); font: 11px 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+
+
+/* added project img button */
+
+.project-image-button {
+  display: block;
+  width: 180px;
+  min-width: 180px;
+  height: 140px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  cursor: pointer;
+}
+
+
+
+
+
 .project-detail-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; color: var(--muted); font-size: 12px; }
 .project-detail-meta > span { color: var(--accent); font-weight: 650; }
 .project-detail-title { margin: 7px 0 0; color: var(--ink); font: 750 23px/1.35 Manrope, sans-serif; letter-spacing: -.5px; }

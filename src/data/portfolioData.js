@@ -7,36 +7,58 @@ export const portfolioData = {
   github: 'https://github.com/ceargm',
   linkedin: 'https://www.linkedin.com/in/ceargm/',
   resumePdf: '/resume/grace-faith-musa-cv.pdf',
-  currentStatus: 'Open to OJT opportunities (January 2027) and freelance projects.',
+  currentStatus: 'Open to OJT opportunities (February 2027) and freelance projects.',
   currentWork: {
     name: 'BH Management System',
-    description: 'Building a boarding house management system for a specific landlady.',
+    description: 'Building a system for the boarding houses I manage, using AI tools to simplify daily operations while experimenting with Django REST Framework and PostgreSQL.',
     status: 'In progress',
-  },
-  introduction:
-    'I am an Information Technology student interested in web development, interface design, and solving practical problems through technology.',
+  }, introduction:
+    'I am a fourth-year Information Technology student interested in IT support, technical troubleshooting, and web development. I enjoy exploring new technologies, learning through hands-on projects, and building practical solutions to real-world problems.',
+
   skills: {
     'Programming': ['PHP', 'JavaScript', 'Python', 'Java', 'SQL'],
-    'Web Development': ['HTML', 'CSS', 'React', 'Laravel'],
-    'Databases': ['MySQL', 'Firebase', 'PostgreSQL'],
-    'Tools': ['Visual Studio Code', 'Roo Code', 'Vercel', 'Figma', 'Canva', 'Microsoft Office', 'GitHub', 'Google Workspace'],
-    'Other Skills': ['System Analysis', 'UI/UX Design', 'Prototyping', 'System Documentation', 'System Testing'],
+    'Frontend Development': ['HTML', 'CSS', 'React', 'Vite'],
+    'Backend Development': ['Node.js', 'Express.js', 'Django REST Framework', 'Laravel'],
+    'Databases': ['MySQL', 'PostgreSQL', 'Firebase'],
+    'Tools': [
+      'Visual Studio Code',
+      'GitHub',
+      'Vercel',
+      'Figma',
+      'Canva',
+      'Microsoft Office',
+      'Google Workspace'
+    ],
+    'Other Skills': [
+      'IT Support',
+      'Computer Troubleshooting',
+      'Hardware and Software Support',
+      'System Analysis',
+      'UI/UX Design',
+      'Prototyping',
+      'System Documentation',
+      'System Testing'
+    ],
   },
   projects: [
     {
       id: 'bh-management',
       name: 'BH Management System',
       fullName: 'Boarding House Management System',
-      role: 'In progress',
+      role: 'Personal Project / Developer',
       year: '2026',
-      description: 'A custom boarding house management system currently being built for a specific landlady.',
-      contributions: ['Currently in development; project details will be added as features are completed.'],
-      technologies: ['PHP', 'Laravel', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+      description: 'A management system for the boarding houses I handle. I started this project to make daily operations, tenant records, and payment tracking easier to manage while exploring new technologies with the help of AI tools.',
+      contributions: [
+        'Identified management tasks that could be improved through a custom system.',
+        'Used AI coding tools to assist with development and implementation.',
+        'Experimenting with Django REST Framework and PostgreSQL alongside React and Vite.'
+      ],
+      technologies: ['React', 'Vite', 'Django REST Framework', 'PostgreSQL'],
       visual: 'housing',
-      note: 'Current project — work in progress.',
+      note: 'Personal project — currently in development.',
       status: 'In progress',
       recent: true,
-      images: [],
+      images: ["/images/projects/bhm.png", "/images/projects/bhm03.png"],
       links: { liveDemo: '', sourceCode: '', setupGuide: '' },
     },
     {
@@ -88,21 +110,21 @@ export const portfolioData = {
         setupGuide: '',
       },
     },
-    {
-      id: 'campus-resource-hub',
-      name: 'Campus Resource Hub',
-      fullName: 'Student Services Information Hub',
-      role: 'Sample concept',
-      year: 'Sample',
-      description: 'A sample concept for organizing campus services and student resource information in one place.',
-      contributions: ['Sample concept only. Replace this entry with a real project before publishing.'],
-      technologies: [],
-      visual: 'resource',
-      note: 'Sample concept placeholder — not a completed project.',
-      isSample: true,
-      images: [],
-      links: { liveDemo: '', sourceCode: '', setupGuide: '' },
-    },
+    // {
+    //   id: 'campus-resource-hub',
+    //   name: 'Campus Resource Hub',
+    //   fullName: 'Student Services Information Hub',
+    //   role: 'Sample concept',
+    //   year: 'Sample',
+    //   description: 'A sample concept for organizing campus services and student resource information in one place.',
+    //   contributions: ['Sample concept only. Replace this entry with a real project before publishing.'],
+    //   technologies: [],
+    //   visual: 'resource',
+    //   note: 'Sample concept placeholder — not a completed project.',
+    //   isSample: true,
+    //   images: [],
+    //   links: { liveDemo: '', sourceCode: '', setupGuide: '' },
+    // },
   ],
   education: [
     {
@@ -122,7 +144,7 @@ export const portfolioData = {
     { id: 'networking-essentials', name: 'Networking Essentials', provider: 'Cisco Networking Academy', year: '2024', image: '' },
     { id: 'web-accessibility-seminar', name: 'Web Accessibility Seminar', provider: 'PH Web Developers Summit', year: '2025', image: '' },
   ],
-  activities: [
-    { role: 'Vice President for Internal Affairs', organization: 'Junior Information Technology Society', period: '2024 – 2025' },
-  ],
+  // activities: [
+  //   { role: 'Vice President for Internal Affairs', organization: 'Junior Information Technology Society', period: '2024 – 2025' },
+  // ],
 }
