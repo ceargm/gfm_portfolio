@@ -239,7 +239,7 @@ export default function App() {
             onClick={handleSoundToggle}
           >
             {soundEnabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
-            <span>sound {soundEnabled ? 'on' : 'off'}</span>
+            {/* <span>sound {soundEnabled ? 'on' : 'off'}</span> */}
           </button>
           <a className="topbar-contact" href={data.github} target="_blank" rel="noreferrer">
             portal <ArrowUpRight size={13} aria-hidden="true" />

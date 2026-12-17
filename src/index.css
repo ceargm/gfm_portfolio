@@ -382,7 +382,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .profile-card { align-items: flex-start; gap: 14px; }
   .avatar { width: 60px; height: 60px; flex-basis: 60px; font-size: 18px; }
   .profile-copy { flex-basis: calc(100% - 74px); }
-  .profile-name-line h1 { font-size: 21px; }
+  .profile-name-line h1 { font-size: 15px; }
   .profile-role { font-size: 14px; }
   .profile-actions { padding-left: 74px; }
   .contact-panel { align-items: flex-start; flex-direction: column; padding: 21px; }
