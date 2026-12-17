@@ -158,6 +158,7 @@ export default function PortfolioChat() {
         onClick={() => setIsOpen((open) => !open)}
       >
         {isOpen ? <X size={21} /> : <MessageCircle size={21} />}
+        {/* {!isOpen && <span>Chat with {assistantName}</span>} */}
         {!isOpen && <span>Chat with {assistantName}</span>}
       </button>
     </div>
