@@ -255,163 +255,167 @@ export default function App() {
         : page === 'certifications'
           ? <CertificationsPage certifications={data.certifications} onViewCertificate={setActiveCertificate} />
           : <main className="dashboard" id="home">
-        <section className="profile-card" aria-labelledby="profile-name">
-          <div className="profile-layout">
-            <div className="profile-main">
-              <div className="profile-copy">
-                <p className="profile-terminal"><span>grace@portfolio:~$</span> whoami</p>
-                <div className="profile-name-line">
-                  <h1 id="profile-name"><span>{data.name}</span><span className="terminal-caret" aria-hidden="true" /></h1>
+            <section className="profile-card" aria-labelledby="profile-name">
+              <div className="profile-layout">
+                <div className="profile-main">
+                  <div className="profile-copy">
+                    <p className="profile-terminal"><span>grace@portfolio:~$</span> whoami</p>
+                    <div className="profile-name-line">
+                      <h1 id="profile-name"><span>{data.name}</span><span className="terminal-caret" aria-hidden="true" /></h1>
+                    </div>
+                    <p className="profile-role">{data.role} <span>·</span> Aspiring IT Professional</p>
+                    <p className="profile-location"><MapPin size={13} aria-hidden="true" /> {data.location}</p>
+                  </div>
+                  <div className="profile-actions">
+                    <a className="button button-primary" href={`mailto:${data.email}`}>
+                      <Mail size={14} aria-hidden="true" /> Email me
+                    </a>
+                    <a className="button button-secondary" href="#/projects">
+                      <BriefcaseBusiness size={14} aria-hidden="true" /> Projects
+                    </a>
+                    {data.resumePdf
+                      ? <a className="button button-secondary" href={data.resumePdf} target="_blank" rel="noreferrer">
+                        <FileText size={14} aria-hidden="true" /> Resume <ArrowUpRight size={12} aria-hidden="true" />
+                      </a>
+                      : <span className="button button-secondary resume-shortcut-disabled" aria-disabled="true" title="Add your resume PDF to public/resume and set its path in portfolioData.js">
+                        <FileText size={14} aria-hidden="true" /> Resume PDF
+                      </span>}
+                    <a className="button button-secondary" href={data.github} target="_blank" rel="noreferrer">
+                      <Code2 size={14} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-                <p className="profile-role">{data.role} <span>·</span> Aspiring Web Developer &amp; IT Support</p>
-                <p className="profile-location"><MapPin size={13} aria-hidden="true" /> {data.location}</p>
+                <aside className={`right-now-panel${highlightedSection === 'status' ? ' section-highlighted' : ''}`} aria-labelledby="right-now-title">
+                  <p className="right-now-label" id="right-now-title">// right now</p>
+                  <p className="current-status" id="status"><i /> {data.currentStatus}</p>
+                  <p className="current-work-label">BUILDING</p>
+                  <h2>{data.currentWork.name}</h2>
+                  <p className="current-work-description">{data.currentWork.description}</p>
+                  <span className="current-work-state">{data.currentWork.status}</span>
+                </aside>
               </div>
-              <div className="profile-actions">
-                <a className="button button-primary" href={`mailto:${data.email}`}>
-                  <Mail size={14} aria-hidden="true" /> Email me
-                </a>
-                <a className="button button-secondary" href="#/projects">
-                  <BriefcaseBusiness size={14} aria-hidden="true" /> Projects
-                </a>
-                {data.resumePdf
-                  ? <a className="button button-secondary" href={data.resumePdf} target="_blank" rel="noreferrer">
-                    <FileText size={14} aria-hidden="true" /> Resume <ArrowUpRight size={12} aria-hidden="true" />
+            </section>
+
+            <div className="panel-grid">
+              <Panel id="about" icon={BriefcaseBusiness} title="About" className="about-panel" isHighlighted={highlightedSection === 'about'}>
+                <p className="about-lead">{data.introduction}</p>
+                <p className="panel-copy">
+                  Through my academic and personal projects, I've gained experience in <b>web development</b>, <b>interface design</b>, <b>database management</b>, and <b>system planning</b>.
+                  I enjoy figuring out how things work, <b>troubleshooting technical issues</b>, and turning ideas into working solutions.
+                  <br></br>I'm also curious about <b>emerging technologies</b>, particularly <b>AI</b>,
+                  and explore <b>AI-assisted tools</b> to support my learning, experimentation, and development process.
+                  I'm always open to learning new things, trying different tools, and improving my skills along the way.
+                </p>
+                <div className="goal-note"><span className="goal-dot" /> Growing through practice, curiosity, and continuous learning.</div>
+              </Panel>
+
+              <Panel id="git-log" icon={Award} title="Education" className="background-panel" isHighlighted={highlightedSection === 'git-log'}>
+                <div className="timeline">
+                  {studyItems.map((item) => (
+                    <article className="timeline-item" key={`${item.title}-${item.detail}`}>
+                      <span className="timeline-dot" />
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p>{item.subtitle}</p>
+                        <small>{item.detail}</small>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </Panel>
+
+              <Panel id="stack" icon={Code2} title="Technical Skills and Tools" className="stack-panel" isHighlighted={highlightedSection === 'stack'}>
+                <div className="stack-groups">
+                  {Object.entries(data.skills).map(([group, skills]) => (
+                    <div className="stack-row" key={group}>
+                      <h3>{group}</h3>
+                      <div className="tags">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+
+              <Panel
+                id="projects"
+                icon={BriefcaseBusiness}
+                title="Recent projects"
+                className="projects-panel"
+                isHighlighted={highlightedSection === 'projects'}
+                action={(
+                  <a className="panel-action" href="#/projects" aria-label={`View all ${data.projects.length} projects`}>
+                    View all <span className="panel-action-count">{String(data.projects.length).padStart(2, '0')}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </a>
-                  : <span className="button button-secondary resume-shortcut-disabled" aria-disabled="true" title="Add your resume PDF to public/resume and set its path in portfolioData.js">
-                    <FileText size={14} aria-hidden="true" /> Resume PDF
-                  </span>}
-                <a className="button button-secondary" href={data.github} target="_blank" rel="noreferrer">
-                  <Code2 size={14} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-            <aside className={`right-now-panel${highlightedSection === 'status' ? ' section-highlighted' : ''}`} aria-labelledby="right-now-title">
-              <p className="right-now-label" id="right-now-title">// right now</p>
-              <p className="current-status" id="status"><i /> {data.currentStatus}</p>
-              <p className="current-work-label">BUILDING</p>
-              <h2>{data.currentWork.name}</h2>
-              <p className="current-work-description">{data.currentWork.description}</p>
-              <span className="current-work-state">{data.currentWork.status}</span>
-            </aside>
-          </div>
-        </section>
-
-        <div className="panel-grid">
-          <Panel id="about" icon={BriefcaseBusiness} title="About" className="about-panel" isHighlighted={highlightedSection === 'about'}>
-            <p className="about-lead">{data.introduction}</p>
-            <p className="panel-copy">
-              My academic projects have given me experience with interface design, frontend
-              development, system workflows, and technical documentation. I’m also interested
-              in IT support and troubleshooting, and I’m looking forward to learning from a
-              professional team and contributing wherever I can.
-            </p>
-            <div className="goal-note"><span className="goal-dot" /> Growing through practice, collaboration, and continuous learning.</div>
-          </Panel>
-
-          <Panel id="git-log" icon={Award} title="Education" className="background-panel" isHighlighted={highlightedSection === 'git-log'}>
-            <div className="timeline">
-              {studyItems.map((item) => (
-                <article className="timeline-item" key={`${item.title}-${item.detail}`}>
-                  <span className="timeline-dot" />
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.subtitle}</p>
-                    <small>{item.detail}</small>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Panel>
-
-          <Panel id="stack" icon={Code2} title="Tech stack" className="stack-panel" isHighlighted={highlightedSection === 'stack'}>
-            <div className="stack-groups">
-              {Object.entries(data.skills).map(([group, skills]) => (
-                <div className="stack-row" key={group}>
-                  <h3>{group}</h3>
-                  <div className="tags">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                )}
+              >
+                <div className="project-list">
+                  {data.projects.filter((project) => project.recent).map((project) => (
+                    <article className="project-item" key={project.id}>
+                      {project.images?.[0]
+                        ? <img className="project-mark-image" src={project.images[0]} alt="" />
+                        : <span className={`project-mark ${project.visual}`} aria-hidden="true">
+                          {project.name.split(' ').map((word) => word[0]).join('')}
+                        </span>}
+                      <div className="project-copy">
+                        <div className="project-title-line">
+                          <h3>{project.name}</h3>
+                          <span>{project.year}</span>
+                        </div>
+                        <p className="project-full-name">{project.fullName}</p>
+                        <p>{project.description}</p>
+                        <div className="tags project-tags">
+                          {project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
+                        </div>
+                        <button className="project-more" type="button" onClick={() => openProject(project)}>
+                          View Details <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Panel>
+              </Panel>
 
-          <Panel
-            id="projects"
-            icon={BriefcaseBusiness}
-            title="Recent projects"
-            className="projects-panel"
-            isHighlighted={highlightedSection === 'projects'}
-            action={(
-              <a className="panel-action" href="#/projects" aria-label={`View all ${data.projects.length} projects`}>
-                View all <span className="panel-action-count">{String(data.projects.length).padStart(2, '0')}</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            )}
-          >
-            <div className="project-list">
-              {data.projects.filter((project) => project.recent).map((project) => (
-                <article className="project-item" key={project.id}>
-                  {project.images?.[0]
-                    ? <img className="project-mark-image" src={project.images[0]} alt="" />
-                    : <span className={`project-mark ${project.visual}`} aria-hidden="true">
-                      {project.name.split(' ').map((word) => word[0]).join('')}
-                    </span>}
-                  <div className="project-copy">
-                    <div className="project-title-line">
-                      <h3>{project.name}</h3>
-                      <span>{project.year}</span>
-                    </div>
-                    <p className="project-full-name">{project.fullName}</p>
-                    <p>{project.description}</p>
-                    <div className="tags project-tags">
-                      {project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
-                    </div>
-                    <button className="project-more" type="button" onClick={() => openProject(project)}>
-                      More info <ArrowRight size={14} aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Panel>
-
-          <Panel
-            id="records"
-            icon={Award}
-            title="Certifications"
-            className="certifications-panel"
-            isHighlighted={highlightedSection === 'records'}
-            action={(
-              <a className="panel-action" href="#/certifications" aria-label={`View all ${data.certifications.length} certifications`}>
-                View all <span className="panel-action-count">{String(data.certifications.length).padStart(2, '0')}</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            )}
-          >
-            <CertificationList certifications={data.certifications} onView={setActiveCertificate} />
-            {/* <h3 className="activities-title">Leadership & activities</h3>
+              <Panel
+                id="records"
+                icon={Award}
+                title="Certifications"
+                className="certifications-panel"
+                isHighlighted={highlightedSection === 'records'}
+                action={(
+                  <a className="panel-action" href="#/certifications" aria-label={`View all ${data.certifications.length} certifications`}>
+                    View all <span className="panel-action-count">{String(data.certifications.length).padStart(2, '0')}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                )}
+              >
+                <CertificationList certifications={data.certifications} onView={setActiveCertificate} />
+                {/* <h3 className="activities-title">Leadership & activities</h3>
             {data.activities.map((item) => (
               <p className="activity-item" key={item.role}>
                 <strong>{item.role}</strong><span>{item.organization} · {item.period}</span>
               </p>
             ))} */}
-          </Panel>
-        </div>
-
-        <section className={`contact-panel${highlightedSection === 'contact' ? ' section-highlighted' : ''}`} id="contact">
-          <div className="contact-copy">
-            <span className="contact-eyebrow">LET’S CONNECT</span>
-            <h2>Have an opportunity in mind?</h2>
-            <p>I’m open to OJT opportunities and conversations about IT support, web development, and design.</p>
-            <a className="contact-email" href={`mailto:${data.email}`}>{data.email} <ArrowUpRight size={17} /></a>
-            <div className="social-links">
-              <a href={data.github} target="_blank" rel="noreferrer"><Code2 size={15} aria-hidden="true" /> GitHub</a>
-              <a href={data.linkedin} target="_blank" rel="noreferrer"><Link size={15} aria-hidden="true" /> LinkedIn</a>
+              </Panel>
             </div>
-          </div>
-          <ContactForm prefillRequest={contactPrefill} />
-        </section>
 
-        </main>}
+            <section className={`contact-panel${highlightedSection === 'contact' ? ' section-highlighted' : ''}`} id="contact">
+              <div className="contact-copy">
+                <span className="contact-eyebrow">LET’S CONNECT</span>
+                <h2>Have an opportunity in mind?</h2>
+                <p>I'm currently open to OJT opportunities where I can gain hands-on experience, apply my technical skills, and learn from a professional team in the IT field. I'd also be happy to connect regarding freelance projects and collaborations.</p>
+                <a className="contact-email" href={`mailto:${data.email}`}>{data.email} <ArrowUpRight size={17} /></a>
+                <div className="social-links">
+                  <a href={data.github} target="_blank" rel="noreferrer"><Code2 size={15} aria-hidden="true" /> GitHub</a>
+                  <a href={data.linkedin} target="_blank" rel="noreferrer"><Link size={15} aria-hidden="true" /> LinkedIn</a>
+                  <a href={data.instagram} target="_blank" rel="noreferrer"><Link size={15} aria-hidden="true" /> Instagram</a>
+                  <a href={data.facebook} target="_blank" rel="noreferrer"><Link size={15} aria-hidden="true" /> Facebook</a>
+                </div>
+              </div>
+              <ContactForm prefillRequest={contactPrefill} />
+            </section>
+
+
+          </main>}
       <footer className="site-footer">
         <a className="wordmark" href="#home"><span>{data.initials}</span><i>.</i></a>
         <p>Designed & built with curiosity.</p>
@@ -484,7 +488,7 @@ export default function App() {
             <p className="project-detail-full-name">{activeProject.fullName}</p>
             <p className="project-detail-description">{activeProject.description}</p>
 
-            <h4>What I contributed</h4>
+            <h4>My Contributions</h4>
             <ul className="project-contributions">
               {activeProject.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
             </ul>

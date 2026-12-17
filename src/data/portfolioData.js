@@ -7,32 +7,66 @@ export const portfolioData = {
   github: 'https://github.com/ceargm',
   linkedin: 'https://www.linkedin.com/in/ceargm/',
   resumePdf: '/resume/grace-faith-musa-cv.pdf',
-  currentStatus: 'Open to OJT opportunities (February 2027) and freelance projects.',
+  instagram: 'https://www.instagram.com/ceargm/',
+  facebook: 'https://www.facebook.com/ceargm',
+  currentStatus: 'Open to OJT opportunities (January 2027) and freelance projects.',
   currentWork: {
     name: 'BH Management System',
-    description: 'Building a system for the boarding houses I manage, using AI tools to simplify daily operations while experimenting with Django REST Framework and PostgreSQL.',
+    description: 'Developing a boarding house management system to organize tenant records, payments, utilities, and daily operations. Building with React, Django REST Framework, and PostgreSQL while using AI-assisted tools throughout the development process.',
     status: 'In progress',
-  }, introduction:
-    'I am a fourth-year Information Technology student interested in IT support, technical troubleshooting, and web development. I enjoy exploring new technologies, learning through hands-on projects, and building practical solutions to real-world problems.',
+  },
+
+  introduction:
+    'I am a fourth-year Information Technology student who enjoys exploring technology, learning new things, and finding practical ways to solve problems. I am interested in web development, IT support, and how technology can be used to create useful solutions.',
+
 
   skills: {
-    'Programming': ['PHP', 'JavaScript', 'Python', 'Java', 'SQL'],
-    'Frontend Development': ['HTML', 'CSS', 'React', 'Vite'],
-    'Backend Development': ['Node.js', 'Express.js', 'Django REST Framework', 'Laravel'],
-    'Databases': ['MySQL', 'PostgreSQL', 'Firebase'],
-    'Tools': [
+    'Programming Languages': [
+      'JavaScript',
+      'Python',
+      'PHP',
+      'Java',
+      'SQL'
+    ],
+    'Frontend Development': [
+      'HTML',
+      'CSS',
+      'React',
+      'Vite'
+    ],
+    'Backend Development': [
+      'Node.js',
+      'Express.js',
+      'Django REST Framework',
+      'Laravel'
+    ],
+    'Databases': [
+      'MySQL',
+      'PostgreSQL',
+      'Firebase'
+    ],
+    'Tools & Platforms': [
       'Visual Studio Code',
-      'GitHub',
+      'Git & GitHub',
       'Vercel',
       'Figma',
       'Canva',
       'Microsoft Office',
       'Google Workspace'
     ],
-    'Other Skills': [
+    'AI Tools & Platforms': [
+      'ChatGPT',
+      'Claude',
+      'GitHub Copilot',
+      'Gemini',
+      'Roo Code',
+      'AI-Assisted Coding',
+      'Debugging & Research'
+    ],
+    'Technical & Professional Skills': [
       'IT Support',
       'Computer Troubleshooting',
-      'Hardware and Software Support',
+      'Hardware & Software Support',
       'System Analysis',
       'UI/UX Design',
       'Prototyping',
@@ -40,6 +74,8 @@ export const portfolioData = {
       'System Testing'
     ],
   },
+
+
   projects: [
     {
       id: 'bh-management',
@@ -47,11 +83,12 @@ export const portfolioData = {
       fullName: 'Boarding House Management System',
       role: 'Personal Project / Developer',
       year: '2026',
-      description: 'A management system for the boarding houses I handle. I started this project to make daily operations, tenant records, and payment tracking easier to manage while exploring new technologies with the help of AI tools.',
+      description: 'A personal project focused on developing a management system for the boarding houses I handle. The system aims to organize tenant records, payments, utility tracking, and other daily operations through a centralized platform.',
       contributions: [
-        'Identified management tasks that could be improved through a custom system.',
-        'Used AI coding tools to assist with development and implementation.',
-        'Experimenting with Django REST Framework and PostgreSQL alongside React and Vite.'
+        'Identified daily management tasks that could be improved through a centralized system.',
+        'Planned system features and workflows based on actual management needs.',
+        'Worked on frontend development and backend integration.',
+        'Used AI-assisted tools for coding support, debugging, and technical research.'
       ],
       technologies: ['React', 'Vite', 'Django REST Framework', 'PostgreSQL'],
       visual: 'housing',
@@ -68,7 +105,7 @@ export const portfolioData = {
       role: 'Frontend Development & UI/UX Design',
       year: '2025',
       description:
-        'A web-based queuing system concept for the university Registrar Office. Contributed to client-side interface design and frontend implementation.',
+        'A web-based queuing system designed to help organize and manage transactions at the university Registrar\'s Office. Contributed to the interface design and frontend development, focusing on usability and the overall user experience.',
       contributions: [
         'Created interface prototypes using Figma.',
         'Developed client-side interfaces through frontend coding.',
@@ -92,7 +129,7 @@ export const portfolioData = {
       role: 'System Review, Revision & Enhancement',
       year: '2026',
       description:
-        'An existing vehicle registration and pass management system project. Contributed to reviewing the system and checking its alignment with project requirements.',
+        'A vehicle registration and pass management system for Romblon State University. Contributed to reviewing and refining the existing system to ensure its features, workflows, and documentation aligned with the project\'s requirements.',
       contributions: [
         'Collaborated with the system developer to review system features.',
         'Reviewed workflows, user interfaces, and system diagrams.',
@@ -141,8 +178,14 @@ export const portfolioData = {
     },
   ],
   certifications: [
-    { id: 'networking-essentials', name: 'Networking Essentials', provider: 'Cisco Networking Academy', year: '2024', image: '' },
-    { id: 'web-accessibility-seminar', name: 'Web Accessibility Seminar', provider: 'PH Web Developers Summit', year: '2025', image: '' },
+    { id: 'git', name: 'Git Training Completion', provider: 'SimpleLearn SkillUp', year: '2025', image: '/images/certifications/git.png' },
+    { id: 'python-essentials', name: '40-hour Python Essentials Course 1', provider: 'DICT MIMAROPA', year: '2024', image: '/images/certifications/python-essentials.png' },
+    { id: 'codechum', name: 'National Programming Challenge', provider: 'CodeChum', year: '2024', image: '/images/certifications/codechum.png' },
+    { id: 'networking', name: 'Networking Basics Course Completion', provider: 'CISCO', year: '2024', image: '/images/certifications/networking.png' },
+    { id: 'startup', name: 'Regional Startup Writeshop', provider: 'DICT MIMAROPA', year: '2023', image: '/images/certifications/startup.png' },
+    { id: 'canva', name: '3-hour Training Basic Graphic Design Using CANVA', provider: 'DICT MIMAROPA', year: '2022', image: '/images/certifications/canva.png' },
+
+
   ],
   // activities: [
   //   { role: 'Vice President for Internal Affairs', organization: 'Junior Information Technology Society', period: '2024 – 2025' },
