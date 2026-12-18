@@ -12,10 +12,13 @@ const welcomeMessage = {
 const suggestions = [
   'What technologies do you work with?',
   'What projects have you worked on?',
+  'Is Grace interested in IT Support internships?',
+  'Tell me about her academic projects.',
 ]
 
-export default function PortfolioChat() {
+export default function PortfolioChat({ welcomeEnabled = true }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [showWelcome, setShowWelcome] = useState(false)
   const [messages, setMessages] = useState([welcomeMessage])
   const [draft, setDraft] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -25,6 +28,17 @@ export default function PortfolioChat() {
   useEffect(() => {
     if (isOpen) inputRef.current?.focus()
   }, [isOpen])
+
+  useEffect(() => {
+    if (!welcomeEnabled || sessionStorage.getItem('mochi-welcome-dismissed')) return
+    const timer = window.setTimeout(() => setShowWelcome(true), 1300)
+    return () => window.clearTimeout(timer)
+  }, [welcomeEnabled])
+
+  function dismissWelcome() {
+    sessionStorage.setItem('mochi-welcome-dismissed', 'true')
+    setShowWelcome(false)
+  }
 
   useEffect(() => {
     endOfMessagesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -86,6 +100,17 @@ export default function PortfolioChat() {
 
   return (
     <div className="chat-widget">
+      {showWelcome && !isOpen && (
+        <aside className="mochi-welcome" aria-label="Welcome from Mochi">
+          <button className="chat-close mochi-welcome-close" type="button" onClick={dismissWelcome} aria-label="Dismiss welcome"><X size={16} /></button>
+          <strong>Hi there! Welcome to my portfolio.</strong>
+          <p>I'm Mochi, Grace's AI companion. Curious about her projects, skills, or experience? I can help you explore.</p>
+          <div className="mochi-welcome-actions">
+            <button className="button button-primary" type="button" onClick={() => { dismissWelcome(); setIsOpen(true) }}>Ask Mochi about Grace</button>
+            <button className="welcome-dismiss" type="button" onClick={dismissWelcome}>I'll explore the portfolio myself</button>
+          </div>
+        </aside>
+      )}
       {isOpen && (
         <section className="chat-panel" id="portfolio-chat" aria-label={`Chat with ${assistantName}, ${data.name}'s AI portfolio assistant`}>
           <header className="chat-header">
@@ -159,7 +184,7 @@ export default function PortfolioChat() {
       >
         {isOpen ? <X size={21} /> : <MessageCircle size={21} />}
         {/* {!isOpen && <span>Chat with {assistantName}</span>} */}
-        {!isOpen && <span>Chat with {assistantName}</span>}
+        {!isOpen && <span>Ask Mochi about me</span>}
       </button>
     </div>
   )

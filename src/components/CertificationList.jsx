@@ -1,10 +1,22 @@
-import { ArrowRight, Award } from 'lucide-react'
+import { Award } from 'lucide-react'
 
 export default function CertificationList({ certifications, onView, className = '' }) {
   return (
     <div className={`certification-list ${className}`.trim()}>
       {certifications.map((item) => (
-        <article className="certification-item" key={item.id}>
+        <article
+          className="certification-item"
+          key={item.id}
+          role="button"
+          tabIndex={0}
+          onClick={() => onView(item)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              onView(item)
+            }
+          }}
+        >
           {item.image
             ? <img className="certification-thumbnail" src={item.image} alt="" />
             : <span className="certification-mark"><Award size={15} aria-hidden="true" /></span>}
@@ -13,14 +25,7 @@ export default function CertificationList({ certifications, onView, className = 
             <p>{item.provider}</p>
           </div>
           <small>{item.year}</small>
-          <button
-            className="certification-view"
-            type="button"
-            aria-label={`View ${item.name} certificate`}
-            onClick={() => onView(item)}
-          >
-            View <ArrowRight size={14} aria-hidden="true" />
-          </button>
+          <span className="certification-view" aria-hidden="true">View</span>
         </article>
       ))}
     </div>

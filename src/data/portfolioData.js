@@ -2,6 +2,7 @@ export const portfolioData = {
   name: 'Grace Faith Musa',
   initials: 'GFM',
   role: 'Information Technology Student',
+  portrait: '/images/grace-portrait.png',
   location: 'Odiongan, Romblon, Philippines',
   email: 'gracefaithmusa1022@gmail.com',
   github: 'https://github.com/ceargm',
@@ -21,20 +22,18 @@ export const portfolioData = {
 
 
   skills: {
-    'Programming Languages': [
+    'Programming & Web Development': [
       'JavaScript',
       'Python',
       'PHP',
       'Java',
-      'SQL'
-    ],
-    'Frontend Development': [
+      'SQL',
       'HTML',
       'CSS',
-      'React',
-      'Vite'
     ],
-    'Backend Development': [
+    'Frameworks & Libraries': [
+      'React',
+      'Vite',
       'Node.js',
       'Express.js',
       'Django REST Framework',
@@ -45,7 +44,7 @@ export const portfolioData = {
       'PostgreSQL',
       'Firebase'
     ],
-    'Tools & Platforms': [
+    'Development Tools & Platforms': [
       'Visual Studio Code',
       'Git & GitHub',
       'Vercel',
@@ -54,7 +53,7 @@ export const portfolioData = {
       'Microsoft Office',
       'Google Workspace'
     ],
-    'AI Tools & Platforms': [
+    'AI-Assisted Development Tools': [
       'ChatGPT',
       'Claude',
       'GitHub Copilot',
@@ -63,10 +62,12 @@ export const portfolioData = {
       'AI-Assisted Coding',
       'Debugging & Research'
     ],
-    'Technical & Professional Skills': [
+    'IT Support & Troubleshooting': [
       'IT Support',
       'Computer Troubleshooting',
       'Hardware & Software Support',
+    ],
+    'Design & Systems Practice': [
       'System Analysis',
       'UI/UX Design',
       'Prototyping',
@@ -82,8 +83,11 @@ export const portfolioData = {
       name: 'BH Management System',
       fullName: 'Boarding House Management System',
       role: 'Personal Project / Developer',
+      category: 'Personal project',
       year: '2026',
       description: 'A personal project focused on developing a management system for the boarding houses I handle. The system aims to organize tenant records, payments, utility tracking, and other daily operations through a centralized platform.',
+      problem: 'Daily tenant records, payments, and utility tracking need a centralized way to stay organized.',
+      features: ['Tenant records', 'Payment tracking', 'Utility tracking'],
       contributions: [
         'Identified daily management tasks that could be improved through a centralized system.',
         'Planned system features and workflows based on actual management needs.',
@@ -103,9 +107,12 @@ export const portfolioData = {
       name: 'RSU REQS',
       fullName: 'Registrar Electronic Queuing System',
       role: 'Frontend Development & UI/UX Design',
+      category: 'Academic capstone',
       year: '2025',
       description:
         'A web-based queuing system designed to help organize and manage transactions at the university Registrar\'s Office. Contributed to the interface design and frontend development, focusing on usability and the overall user experience.',
+      problem: 'Registrar transactions benefit from a clear, organized queuing workflow.',
+      features: ['Electronic queuing for Registrar’s Office transactions'],
       contributions: [
         'Created interface prototypes using Figma.',
         'Developed client-side interfaces through frontend coding.',
@@ -126,21 +133,24 @@ export const portfolioData = {
       id: 'rsu-vpass',
       name: 'RSU VPASS',
       fullName: 'Vehicle Registration and Pass Management System',
-      role: 'System Review, Revision & Enhancement',
+      role: 'Project Proposal, Requirements & Collaboration',
+      category: 'Academic project',
       year: '2026',
       description:
-        'A vehicle registration and pass management system for Romblon State University. Contributed to reviewing and refining the existing system to ensure its features, workflows, and documentation aligned with the project\'s requirements.',
+        'A collaborative project for a vehicle registration and pass management system at Romblon State University. I proposed the system concept to the developer and worked with them to keep the planned system aligned with the required workflows, structure, and features.',
+      problem: 'Romblon State University needs an organized workflow for vehicle registration and pass management.',
+      features: ['Vehicle registration', 'Pass management'],
       contributions: [
-        'Collaborated with the system developer to review system features.',
-        'Reviewed workflows, user interfaces, and system diagrams.',
-        'Identified revisions based on project requirements.',
-        'Assisted with technical documentation and system evaluation.',
+        'Proposed the vehicle registration and pass management system to the developer as a project idea.',
+        'Prepared the project papers and requirements.',
+        'Collaborated with the developer to check that the system aligned with the required workflows, structures, and features.',
+        'Reviewed system materials and helped identify revisions against the requirements.',
       ],
       technologies: ['System Analysis', 'Figma', 'System Documentation'],
       visual: 'vehicle',
-      note: 'Contribution: review and enhancement, not original system development',
+      note: 'Collaborative project; system implementation was carried out with the developer.',
       recent: true,
-      images: [],
+      images: ["/images/projects/rsu-vpass.png"],
       links: {
         liveDemo: '',
         sourceCode: 'https://github.com/VanzEdward/rsu-vpass',

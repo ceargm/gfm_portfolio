@@ -59,4 +59,7 @@ npm run preview
 4. Deploy, then enable **Web Analytics** in the project’s Vercel dashboard.
 
 Contact-form delivery requires the Resend environment variables above. Certificate and project image previews remain clearly marked placeholders until real images are added.
-Visitor traffic is collected by Vercel Analytics and shown in the Vercel dashboard; the public footer identifies the analytics provider but does not publish totals or live visitor counts.
+Visitor traffic is collected by Vercel Web Analytics and shown in the Vercel dashboard. The footer identifies the analytics provider; it does not display visitor totals.
+
+## Add a profile portrait
+Place your own portrait at `public/images/grace-portrait.jpg`, then set `portrait: '/images/grace-portrait.jpg'` in `src/data/portfolioData.js`. Until then, the hero shows a labeled placeholder. The layout preserves image proportions and adapts to mobile.

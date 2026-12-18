@@ -1,17 +1,26 @@
 import {
   ArrowUpRight,
   Award,
-  ArrowLeft,
   ArrowRight,
+  ArrowLeft,
   BriefcaseBusiness,
   Code2,
   FileText,
-  Image,
   Link,
   Mail,
   MapPin,
   Volume2,
   VolumeX,
+  Wrench,
+  Database,
+  Sparkles,
+  Menu,
+  X as CloseIcon,
+  Cat,
+  Waves,
+  Coffee,
+  Music2,
+  Laptop,
 } from 'lucide-react'
 import { Analytics } from '@vercel/analytics/react'
 import { useEffect, useRef, useState } from 'react'
@@ -34,20 +43,29 @@ const navigation = [
   ['./contact', '#contact'],
 ]
 
-function getExternalUrl(value) {
-  if (typeof value !== 'string' || !value.trim()) return ''
-
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : ''
-  } catch {
-    return ''
-  }
+const skillGroupIcons = {
+  'Programming & Web Development': Code2,
+  'Frameworks & Libraries': BriefcaseBusiness,
+  Databases: Database,
+  'Development Tools & Platforms': Link,
+  'AI-Assisted Development Tools': Sparkles,
+  'IT Support & Troubleshooting': Wrench,
+  'Design & Systems Practice': Award,
+}
+const skillBrandIcons = {
+  'Visual Studio Code': 'vscode',
+  'Git & GitHub': 'github',
+  Vercel: 'vercel',
+  Canva: 'canva',
+  Figma: 'figma',
+  ChatGPT: 'openai',
+  Claude: 'anthropic',
+  'GitHub Copilot': 'githubcopilot',
 }
 
 function getPageFromHash() {
-  if (window.location.hash === '#/projects') return 'projects'
-  if (window.location.hash === '#/certifications') return 'certifications'
+  if (window.location.hash.startsWith('#/projects')) return 'projects'
+  if (window.location.hash.startsWith('#/certifications')) return 'certifications'
   return 'home'
 }
 
@@ -66,14 +84,14 @@ function Panel({ id, icon: Icon, title, className = '', action, isHighlighted = 
 
 export default function App() {
   const [page, setPage] = useState(getPageFromHash)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [activeNav, setActiveNav] = useState('')
   const [soundEnabled, setSoundEnabled] = useState(() => {
     const savedPreference = window.localStorage.getItem('portfolio-hover-sound')
       || window.localStorage.getItem('portfolio-click-sound')
     return savedPreference !== 'off'
   })
   const [highlightedSection, setHighlightedSection] = useState('')
-  const [activeProject, setActiveProject] = useState(null)
-  const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [contactPrefill, setContactPrefill] = useState(null)
   const audioContextRef = useRef(null)
@@ -84,6 +102,7 @@ export default function App() {
   useEffect(() => {
     function syncPageFromHash() {
       setPage(getPageFromHash())
+      setMobileMenuOpen(false)
       const targetId = window.location.hash.slice(1)
       if (targetId && !targetId.startsWith('/')) flashSection(targetId)
     }
@@ -98,6 +117,43 @@ export default function App() {
   useEffect(() => {
     window.localStorage.setItem('portfolio-hover-sound', soundEnabled ? 'on' : 'off')
   }, [soundEnabled])
+
+  useEffect(() => {
+    const route = window.location.hash
+    if (!route.startsWith('#/projects#')) return
+    const targetId = route.split('#')[2]
+    if (targetId) window.setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' }), 80)
+  }, [page])
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const selector = page === 'projects' ? '.project-page-item' : '.panel'
+    const elements = [...document.querySelectorAll(selector)]
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.08 })
+    elements.forEach((element) => {
+      element.classList.add('scroll-reveal')
+      observer.observe(element)
+    })
+    return () => observer.disconnect()
+  }, [page])
+
+  useEffect(() => {
+    if (page !== 'home' || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActiveNav(entry.target.id) })
+    }, { rootMargin: '-20% 0px -65% 0px' })
+    navigation.forEach(([, href]) => {
+      const section = document.getElementById(href.slice(1))
+      if (section) observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [page])
 
   function flashSection(id) {
     window.clearTimeout(highlightTimeoutRef.current)
@@ -187,29 +243,14 @@ export default function App() {
     //   detail: item.period,
     // })),
   ]
-  const activeProjectImages = activeProject?.images || []
-  const currentProjectImage = activeProjectImages[activeImageIndex]
-
   function requestProjectDemo(project) {
     setContactPrefill({
       id: `${project.id}-${Date.now()}`,
       message: `Hi Grace, I’d like to request a demo of ${project.name}. Please let me know if one is available.`,
     })
-    setActiveProject(null)
     window.setTimeout(() => {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
     }, 100)
-  }
-
-  function openProject(project) {
-    setActiveImageIndex(0)
-    setActiveProject(project)
-  }
-
-  function moveProjectImage(direction) {
-    const imageCount = activeProject?.images?.length || 0
-    if (!imageCount) return
-    setActiveImageIndex((current) => (current + direction + imageCount) % imageCount)
   }
 
   return (
@@ -223,12 +264,18 @@ export default function App() {
           <span>grace@portfolio:~</span><i>$</i>
         </a>
         {page !== 'home'
-          ? <nav className="nav-links" aria-label="Archive navigation"><a href="#home">./portfolio</a></nav>
-          : <nav className="nav-links" aria-label="Main navigation">
+          ? <nav className="nav-links archive-navigation" aria-label="Archive navigation"><a className="archive-back-link" href="#home"><ArrowLeft size={14} aria-hidden="true" /> Back to portfolio</a></nav>
+          : <nav className={`nav-links${mobileMenuOpen ? ' is-open' : ''}`} id="main-navigation" aria-label="Main navigation">
             {navigation.map(([label, href]) => (
-              <a key={href} href={href} onClick={() => flashSection(href.slice(1))}>{label}</a>
+              <a key={href} href={href} className={activeNav === href.slice(1) ? 'active' : ''} aria-current={activeNav === href.slice(1) ? 'location' : undefined} onClick={() => { flashSection(href.slice(1)); setMobileMenuOpen(false) }}>{label}</a>
             ))}
           </nav>}
+        {page === 'home' && (
+          <button className="mobile-menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="main-navigation" onClick={() => setMobileMenuOpen((open) => !open)}>
+            {mobileMenuOpen ? <CloseIcon size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
+            <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
+          </button>
+        )}
         <div className="topbar-actions">
           <button
             className="sound-toggle"
@@ -241,22 +288,27 @@ export default function App() {
             {soundEnabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
             {/* <span>sound {soundEnabled ? 'on' : 'off'}</span> */}
           </button>
-          <a className="topbar-contact" href={data.github} target="_blank" rel="noreferrer">
+          <a className="topbar-contact" href={data.github} target="_blank" rel="noreferrer" aria-label="Grace's GitHub profile">
             portal <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           {data.resumePdf
-            ? <a className="resume-link" href={data.resumePdf} target="_blank" rel="noreferrer">resume.pdf <ArrowUpRight size={13} aria-hidden="true" /></a>
+            ? <a className="resume-link" href={data.resumePdf} target="_blank" rel="noreferrer" aria-label="Open resume PDF">resume.pdf <ArrowUpRight size={13} aria-hidden="true" /></a>
             : <span className="resume-unavailable" aria-disabled="true" title="Add your resume PDF to public/resume and set its path in portfolioData.js">resume.pdf</span>}
         </div>
       </header>
 
       {page === 'projects'
-        ? <ProjectsPage projects={data.projects} onOpenProject={openProject} />
+        ? <ProjectsPage projects={data.projects} onRequestDemo={requestProjectDemo} />
         : page === 'certifications'
           ? <CertificationsPage certifications={data.certifications} onViewCertificate={setActiveCertificate} />
           : <main className="dashboard" id="home">
             <section className="profile-card" aria-labelledby="profile-name">
               <div className="profile-layout">
+                <div className="hero-portrait">
+                  {data.portrait
+                    ? <img src={data.portrait} alt={`Portrait of ${data.name}`} />
+                    : <div className="hero-portrait-placeholder" role="img" aria-label="Portrait photo placeholder for Grace Faith Musa"><span>GFM</span><small>Add portrait<br />to public/images/grace-portrait.jpg</small></div>}
+                </div>
                 <div className="profile-main">
                   <div className="profile-copy">
                     <p className="profile-terminal"><span>grace@portfolio:~$</span> whoami</p>
@@ -280,9 +332,9 @@ export default function App() {
                       : <span className="button button-secondary resume-shortcut-disabled" aria-disabled="true" title="Add your resume PDF to public/resume and set its path in portfolioData.js">
                         <FileText size={14} aria-hidden="true" /> Resume PDF
                       </span>}
-                    <a className="button button-secondary" href={data.github} target="_blank" rel="noreferrer">
+                    {/* <a className="button button-secondary" href={data.github} target="_blank" rel="noreferrer">
                       <Code2 size={14} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" />
-                    </a>
+                    </a> */}
                   </div>
                 </div>
                 <aside className={`right-now-panel${highlightedSection === 'status' ? ' section-highlighted' : ''}`} aria-labelledby="right-now-title">
@@ -298,7 +350,7 @@ export default function App() {
 
             <div className="panel-grid">
               <Panel id="about" icon={BriefcaseBusiness} title="About" className="about-panel" isHighlighted={highlightedSection === 'about'}>
-                <p className="about-lead">{data.introduction}</p>
+                <p className="about-lead">I am a fourth-year Information Technology student who enjoys exploring technology, learning new things, and finding practical ways to solve problems. I am interested in web development, IT support, and how technology can be used to create useful solutions.</p>
                 <p className="panel-copy">
                   Through my academic and personal projects, I've gained experience in <b>web development</b>, <b>interface design</b>, <b>database management</b>, and <b>system planning</b>.
                   I enjoy figuring out how things work, <b>troubleshooting technical issues</b>, and turning ideas into working solutions.
@@ -328,8 +380,8 @@ export default function App() {
                 <div className="stack-groups">
                   {Object.entries(data.skills).map(([group, skills]) => (
                     <div className="stack-row" key={group}>
-                      <h3>{group}</h3>
-                      <div className="tags">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                      <h3>{(() => { const Icon = skillGroupIcons[group] || Code2; return <><Icon size={14} aria-hidden="true" /> {group}</> })()}</h3>
+                      <div className="tags">{skills.map((skill) => <span className="skill-chip" key={skill}>{skillBrandIcons[skill] && <img src={`https://cdn.simpleicons.org/${skillBrandIcons[skill]}`} alt="" aria-hidden="true" loading="lazy" onError={(event) => event.currentTarget.remove()} />}{skill}</span>)}</div>
                     </div>
                   ))}
                 </div>
@@ -350,7 +402,7 @@ export default function App() {
               >
                 <div className="project-list">
                   {data.projects.filter((project) => project.recent).map((project) => (
-                    <article className="project-item" key={project.id}>
+                    <a className="project-item" key={project.id} href={`#/projects#project-${project.id}`} aria-label={`View ${project.name} on the projects page`}>
                       {project.images?.[0]
                         ? <img className="project-mark-image" src={project.images[0]} alt="" />
                         : <span className={`project-mark ${project.visual}`} aria-hidden="true">
@@ -366,11 +418,9 @@ export default function App() {
                         <div className="tags project-tags">
                           {project.technologies.slice(0, 4).map((tech) => <span key={tech}>{tech}</span>)}
                         </div>
-                        <button className="project-more" type="button" onClick={() => openProject(project)}>
-                          View Details <ArrowRight size={14} aria-hidden="true" />
-                        </button>
+                        <span className="project-more">Full project details <ArrowRight size={14} aria-hidden="true" /></span>
                       </div>
-                    </article>
+                    </a>
                   ))}
                 </div>
               </Panel>
@@ -419,107 +469,16 @@ export default function App() {
       <footer className="site-footer">
         <a className="wordmark" href="#home"><span>{data.initials}</span><i>.</i></a>
         <p>Designed & built with curiosity.</p>
-        <div className="footer-analytics">
-          <span className="footer-analytics-label">VISITS</span>
-          <span>Tracked in the Vercel dashboard</span>
+        <div className="footer-pet-note" aria-label="Things Grace likes: a cat, the sea, coffee, music, and a laptop">
+          <Cat size={15} aria-hidden="true" />
+          <Waves size={15} aria-hidden="true" />
+          <Coffee size={14} aria-hidden="true" />
+          <Music2 size={14} aria-hidden="true" />
+          <Laptop size={15} aria-hidden="true" />
+          <span className="footer-like-mark">= <b aria-hidden="true">♡</b></span>
         </div>
         <span>© {new Date().getFullYear()} {data.name}</span>
       </footer>
-      <PortfolioDialog
-        id="project-details"
-        title="Project details"
-        isOpen={Boolean(activeProject)}
-        onClose={() => setActiveProject(null)}
-        className="project-dialog"
-      >
-        {activeProject && (
-          <div className="project-detail">
-            <div className="project-detail-image">
-              {currentProjectImage
-                ? <img src={currentProjectImage} alt={`${activeProject.name} project screenshot ${activeImageIndex + 1}`} />
-                : <div className="project-image-placeholder">
-                  <Image size={34} aria-hidden="true" />
-                  <strong>Project screenshot coming soon</strong>
-                  <code>public/images/projects/{activeProject.id}-01.jpg</code>
-                </div>}
-              {activeProjectImages.length > 1 && (
-                <>
-                  <button
-                    className="project-gallery-arrow previous"
-                    type="button"
-                    aria-label="Previous project screenshot"
-                    onClick={() => moveProjectImage(-1)}
-                  >
-                    <ArrowLeft size={17} aria-hidden="true" />
-                  </button>
-                  <button
-                    className="project-gallery-arrow next"
-                    type="button"
-                    aria-label="Next project screenshot"
-                    onClick={() => moveProjectImage(1)}
-                  >
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </button>
-                  <span className="project-gallery-count">{activeImageIndex + 1} / {activeProjectImages.length}</span>
-                </>
-              )}
-            </div>
-            {activeProjectImages.length > 1 && (
-              <div className="project-gallery-thumbnails" aria-label="Project screenshots">
-                {activeProjectImages.map((image, index) => (
-                  <button
-                    className="project-gallery-thumbnail"
-                    type="button"
-                    key={image}
-                    aria-label={`Show project screenshot ${index + 1}`}
-                    aria-pressed={activeImageIndex === index}
-                    onClick={() => setActiveImageIndex(index)}
-                  >
-                    <img src={image} alt="" />
-                  </button>
-                ))}
-              </div>
-            )}
-            <div className="project-detail-meta">
-              <span>{activeProject.role}</span>
-              <small>{activeProject.year}</small>
-            </div>
-            <h3 className="project-detail-title">{activeProject.name}</h3>
-            <p className="project-detail-full-name">{activeProject.fullName}</p>
-            <p className="project-detail-description">{activeProject.description}</p>
-
-            <h4>My Contributions</h4>
-            <ul className="project-contributions">
-              {activeProject.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
-            </ul>
-
-            <div className="tags project-detail-tags">
-              {activeProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
-            {activeProject.isSample && <span className="project-sample-label">Sample concept — replace before publishing</span>}
-            {activeProject.note && <p className="project-detail-note">{activeProject.note}</p>}
-
-            <div className="project-detail-actions">
-              {[
-                { label: 'View live demo', href: getExternalUrl(activeProject.links?.liveDemo) },
-                { label: 'View project', href: getExternalUrl(activeProject.links?.sourceCode) },
-                { label: 'Setup guide', href: getExternalUrl(activeProject.links?.setupGuide) },
-              ].filter((link) => link.href).map(({ label, href }) => (
-                <a className="project-action-link" href={href} key={label} target="_blank" rel="noreferrer">
-                  {label} <ArrowRight size={15} aria-hidden="true" />
-                </a>
-              ))}
-              <button className="project-action-link" type="button" onClick={() => requestProjectDemo(activeProject)}>
-                Request a demo <ArrowRight size={15} aria-hidden="true" />
-              </button>
-            </div>
-            {!activeProject.links?.liveDemo && !activeProject.links?.sourceCode && !activeProject.links?.setupGuide && (
-              <p className="project-links-note">Live demo, source, and setup links can be added when they’re available.</p>
-            )}
-          </div>
-        )}
-      </PortfolioDialog>
-
       <PortfolioDialog
         id="certificate-preview"
         title={activeCertificate?.name || 'Certificate preview'}
@@ -547,7 +506,7 @@ export default function App() {
         )}
       </PortfolioDialog>
 
-      <PortfolioChat />
+      <PortfolioChat welcomeEnabled={page === 'home'} />
       <CustomCursor />
       <Analytics />
     </div>
